@@ -5,106 +5,124 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Network & Security Engineering Portfolio</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #38bdf8;
+      --green: #3fb950;
     }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: #0d1117;
-      color: #c9d1d9;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      padding: 80px 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem;
     }
-
-    .container {
-      max-width: 900px;
-      width: 100%;
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
     }
-
-    .status-badge {
+    .badge {
       display: inline-block;
-      background-color: rgba(46, 160, 67, 0.15);
-      border: 1px solid rgba(46, 160, 67, 0.4);
-      color: #3fb950;
-      font-size: 0.875rem;
-      font-weight: 600;
-      padding: 6px 16px;
+      background: rgba(63, 185, 80, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(63, 185, 80, 0.4);
+      padding: 0.25rem 0.75rem;
       border-radius: 999px;
-      margin-bottom: 24px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
     }
-
-    h1 {
-      color: #e6edf3;
-      font-size: 2.75rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-    }
-
-    .subtitle {
-      color: #8b949e;
-      font-size: 1.15rem;
-      max-width: 780px;
-      margin-bottom: 32px;
-    }
-
-    .button-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .btn {
-      background-color: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 8px;
-      color: #58a6ff;
-      font-size: 1rem;
-      font-weight: 500;
-      padding: 12px 24px;
+    h1 { font-size: 2.15rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.35rem; }
+    .links a {
+      display: inline-block;
+      color: var(--accent);
       text-decoration: none;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      margin-right: 0.6rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: border-color 0.2s ease;
     }
-
-    .btn:hover {
-      background-color: #1f242c;
-      border-color: #8b949e;
+    .links a:hover { border-color: var(--accent); }
+    h2 { font-size: 1.35rem; margin-bottom: 1.25rem; color: var(--accent); }
+    section { margin-bottom: 3rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 { margin-bottom: 0.5rem; font-size: 1.12rem; }
+    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 1rem; }
+    .tags span {
+      display: inline-block;
+      background: #21262d;
+      color: var(--text);
+      font-size: 0.78rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      margin: 0 0.35rem 0.35rem 0;
+    }
+    .card a {
+      display: inline-block;
+      margin-top: 0.75rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .card a:hover { text-decoration: underline; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <div class="status-badge">
-      CCNA (200-301) &bull; Open to Network / NOC / Tier 1 SOC Roles
-    </div>
-
+  <header>
+    <span class="badge">CCNA (200-301) • Open to Network / NOC / Tier 1 SOC Roles</span>
     <h1>Network &amp; Security Engineering Portfolio</h1>
-
-    <p class="subtitle">
-      Hands-on Enterprise Routing &amp; Switching, Core Infrastructure Services, Linux Networking, and Packet-Level Traffic Analysis.
-    </p>
-
-    <div class="button-group">
-      <!-- Links directly to your public GitHub profile instead of github.com -->
-      <a href="https://github.com/Habibiyouarerich" class="btn" target="_blank" rel="noopener noreferrer">
-        GitHub Profile
-      </a>
-
-      <!-- Links directly to your CCNA Enterprise Labs repository -->
-      <a href="https://github.com/Habibiyouarerich/ccna-enterprise-labs" class="btn" target="_blank" rel="noopener noreferrer">
-        CCNA Enterprise Labs
-      </a>
-
-      <!-- Links directly to your Packet Analysis repository -->
-      <a href="https://github.com/Habibiyouarerich/net-traffic-investigation" class="btn" target="_blank" rel="noopener noreferrer">
-        Packet Analysis Lab
-      </a>
+    <p class="subtitle">Hands-on Enterprise Routing &amp; Switching, Core Infrastructure Services, Linux Networking, and Packet-Level Traffic Analysis.</p>
+    <div class="links">
+      <a href="https://github.com/Habibiyouarerich" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+      <a href="https://github.com/Habibiyouarerich/ccna-enterprise-labs" target="_blank" rel="noopener noreferrer">CCNA Enterprise Labs</a>
+      <a href="https://github.com/Habibiyouarerich/net-traffic-investigation" target="_blank" rel="noopener noreferrer">Packet Analysis Lab</a>
     </div>
-  </main>
-</body>
-</html>
+  </header>
+
+  <section>
+    <h2>Featured Hands-On Labs</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>1. Multi-Site Routed WAN Network</h3>
+          <p>Designed a two-site enterprise WAN connecting HQ and Branch offices via Single-Area OSPFv2 over a /30 point-to-point link, 802.1Q Router-on-a-Stick inter-VLAN routing, and SSHv2 management.</p>
+          <div class="tags">
+            <span>OSPFv2</span><span>Router-on-a-Stick</span><span>802.1Q</span><span>SSHv2</span>
+          </div>
+        </div>
+        <a href="https://github.com/Habibiyouarerich/ccna-enterprise-labs" target="_blank" rel="noopener noreferrer">View Topology &amp; Verification →</a>
